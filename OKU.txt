@@ -1,0 +1,37 @@
+MÜZİK TÜRÜ SINIFLANDIRMA - TAŞINABİLİR DEMO
+============================================
+
+İÇİNDEKİLER
+  outputs/      Eğitilmiş 3 model (yeniden eğitim gerekmez):
+                  gtzan       -> 10 tür (GTZAN), parça doğruluğu %83 (5 katlı CV %85)
+                  fma_4sinif  -> 4 tür (FMA), %80
+                  fma_8sinif  -> 8 tür (FMA), ~%52-56
+                Her klasörde eğitim eğrisi, karışıklık matrisi ve test raporu var.
+  features/     Test setlerinin spektrogramları (modelin hiç görmediği parçalar):
+                  GTZAN 100 parça, FMA small 800 parça
+  ornekler/     Veri seti dışı iki ses: Master of Puppets kesiti, konuşma kaydı
+  app.py        Web arayüzü
+  predict.py    Komut satırından tek dosya tahmini
+
+ÇALIŞTIRMA (Windows)
+  1. Klasörü flash'tan masaüstüne kopyalayın (flash'tan çalıştırmak yavaş olur).
+  2. BASLAT.bat dosyasına çift tıklayın.
+     - Bilgisayarda Python ve kütüphaneler varsa doğrudan açılır.
+     - Yoksa ilk seferde kütüphaneleri kurar (İNTERNET GEREKİR, 5-10 dk).
+       Sunumdan ÖNCE bir kez çalıştırıp kurulumu bitirin.
+  3. Tarayıcıda arayüz açılır: http://127.0.0.1:7860
+  Mac'te: baslat_mac.command (gerekirse terminalde: chmod +x baslat_mac.command)
+
+DEMO SIRASI
+  1. "Test setinden parça seç" -> "Rastgele parça": sonuç gerçek türle karşılaştırılır (✓ / ✗).
+  2. Üstten modeli değiştir (GTZAN / FMA 4 / FMA 8).
+  3. Alttaki örneklerden Master of Puppets ve konuşma kaydını dene.
+  4. "Modelin içi" sekmesi: Grad-CAM, katman çıktıları, filtreler.
+  Not: Test parçaları spektrogram olarak saklandığı için dinlenemez, sadece sınıflandırılır.
+
+KOMUT SATIRI
+  python predict.py ornekler\konusma_ornek.wav --run gtzan
+  python predict.py sarki.mp3 --run fma_4sinif
+  (Kurulum BASLAT.bat ile yapıldıysa "python" yerine ".venv\Scripts\python")
+
+GPU gerekmez; CPU'da bir şarkı birkaç saniyede sınıflandırılır.

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Precomputed FMA test spectrograms (about 250 MB, over GitHub file size limit)
+features/fma_small/
+
+# Copyrighted music clip
+ornekler/Master_of_Puppets_Remastered_clip_0m00s-1m00s.wav
+
+# OS files
+.DS_Store
+Thumbs.db
