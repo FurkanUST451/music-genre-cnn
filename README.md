@@ -19,6 +19,13 @@ A convolutional neural network that predicts a song's genre from audio alone. Au
 
 The main finding: changing the method moved results by a few points, while changing the dataset moved them by about 30 points. Results were driven far more by the data and its labels than by the architecture.
 
+<p align="center">
+  <img src="outputs/gtzan/confusion_matrix_track_test.png" width="32%" alt="GTZAN confusion matrix">
+  <img src="outputs/fma_4sinif/confusion_matrix_track_test.png" width="32%" alt="FMA 4-genre confusion matrix">
+  <img src="outputs/fma_8sinif/confusion_matrix_track_test.png" width="32%" alt="FMA 8-genre confusion matrix">
+</p>
+<p align="center"><em>Track-level confusion matrices on the test sets: GTZAN (10 genres), FMA small (4 genres), FMA small (8 genres).</em></p>
+
 ## How it works
 
 ```
@@ -56,6 +63,11 @@ Each block is `[Conv 3×3 → BatchNorm → ReLU] × 2 → MaxPool 2×2 → Drop
 | Batch size | 64 (128 on Apple M1) |
 | Early stopping | Patience of 10 epochs; best validation checkpoint kept |
 | Augmentation | SpecAugment: 2 frequency masks and 2 time masks |
+
+<p align="center">
+  <img src="outputs/gtzan/training_curves.png" width="80%" alt="GTZAN training curves">
+</p>
+<p align="center"><em>Training and validation accuracy and loss for the GTZAN model.</em></p>
 
 ## Evaluation protocol
 
